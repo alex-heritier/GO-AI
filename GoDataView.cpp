@@ -4,7 +4,7 @@
 #include "GoDataView.h"
 #include "GoGameState.h"
 
-const std::string GoDataView::FONT_FILE = "/Users/Alex/Desktop/Work/GO-AI/arial.ttf";
+const std::string GoDataView::FONT_FILE = "./arial.ttf";
 
 GoDataView::GoDataView(sf::RenderWindow &window, const GoGameState &gs, int width, int height):
     window(window),

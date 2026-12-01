@@ -3,9 +3,12 @@ HDRSRC  = ${MODULES:=.h}
 CPPSRC  = ${MODULES:=.cpp} TestGoGame.cpp
 OBJECTS = ${CPPSRC:.cpp=.o}
 EXECBIN = go-ai
-SFMLO 	= -F /Library/Frameworks -framework OpenGL -framework sfml -framework sfml-system -framework sfml-window -framework sfml-graphics
-SFMLC 	= -I /usr/local/include/
-CPP 	= g++ -g -O0 -Wall -Wextra -std=gnu++14
+
+SFML_PREFIX := $(shell brew --prefix sfml@2)
+
+SFMLO 	= -L$(SFML_PREFIX)/lib -lsfml-graphics -lsfml-window -lsfml-system
+SFMLC 	= -I$(SFML_PREFIX)/include
+CPP 	= c++ -g -O0 -Wall -Wextra -std=c++23
 
 all: ${EXECBIN}
 
