@@ -24,20 +24,20 @@ void GoGameEngine::PlayGame(bool display) {
    while(true) {
 
       //black plays
-      nextMove = black.NextAction(state);
+      nextMove = NextAction();
       while( !PlayMove(nextMove, PlayerColor::BLACK) ) {
          cout << "An illegal move was played!\n";
-         nextMove = black.NextAction(state);
+         nextMove = NextAction();
       }
 
       //debug display
       if(display) printGoState(state);
 
       //white plays
-      nextMove = white.NextAction(state);
+      nextMove = NextAction();
       while( !PlayMove(nextMove, PlayerColor::WHITE) ) {
          cout << "An illegal move was played!\n";
-         nextMove = white.NextAction(state);
+         nextMove = NextAction();
       }
 
       //debug display
@@ -113,8 +113,8 @@ string shortHand(CellState cs) {
    return "+";
 }
 bool isStarCoord(Coordinate c) {
-   int x = c.getX();
-   int y = c.getY();
+   int x = c.x;
+   int y = c.y;
    bool val = x == 3 || x == 9 || x == 15;
    val = val && (y == 3 || y == 9 || y == 15);
    return val;

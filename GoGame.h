@@ -14,12 +14,11 @@
 class GoGame {
 public:
     GoGame();
-    ~GoGame();
     int start();
     void end();
 private:
-    GoPlayer *const white;
-    GoPlayer *const black;
+    GoPlayer white;
+    GoPlayer black;
     GoGameState state;
     GoGameEngine engine;
     GoView view;

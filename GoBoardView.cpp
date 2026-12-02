@@ -1,11 +1,8 @@
-
-#include <iostream>
-
 #include <SFML/Graphics.hpp>
 
 #include "GoBoardView.h"
-#include "GoGame.h"
 #include "GoGameState.h"
+#include "GoView.h"
 
 GoBoardView::GoBoardView(sf::RenderWindow &window, const GoGameState &gs, int width, int height):
     window(window),
@@ -23,8 +20,8 @@ void GoBoardView::draw()
 
     // Draw board lines
     const int N = goGameState.size - 1;
-    const int CELL_WIDTH = (width - 2 * BASE_PADDING) / N;
-    const int CELL_HEIGHT = (height - 2 * BASE_PADDING) / N;
+    const float CELL_WIDTH = static_cast<float>((width - 2 * BASE_PADDING) / N);
+    const float CELL_HEIGHT = static_cast<float>((height - 2 * BASE_PADDING) / N);
     const int GRID_WIDTH = CELL_WIDTH * N;
     const int GRID_HEIGHT = CELL_HEIGHT * N;
     const int X_PADDING = getXPadding(N, width);
@@ -34,20 +31,22 @@ void GoBoardView::draw()
     const int VERTEX_COUNT = 2 * (N + 1);
 
     // Draw vertical lines
-    sf::Vertex verticalLines[VERTEX_COUNT];
+    std::vector<sf::Vertex> verticalLines{};
+    verticalLines.reserve(VERTEX_COUNT);
     for (int i = 0; i < (N + 1); i++) {
         verticalLines[2 * i] = sf::Vertex(sf::Vector2f(TOTAL_X_PAD + CELL_WIDTH * i, TOTAL_Y_PAD), sf::Color::Black);
         verticalLines[2 * i + 1] = sf::Vertex(sf::Vector2f(TOTAL_X_PAD + CELL_WIDTH * i, TOTAL_Y_PAD + GRID_HEIGHT), sf::Color::Black);
     }
-    window.draw(verticalLines, VERTEX_COUNT, sf::Lines);
+    window.draw(verticalLines.data(), VERTEX_COUNT, sf::Lines);
 
     // Draw horizontal lines
-    sf::Vertex horizontalLines[VERTEX_COUNT];
+    std::vector<sf::Vertex> horizontalLines{};
+    horizontalLines.reserve(VERTEX_COUNT);
     for (int i = 0; i < (N + 1); i++) {
         horizontalLines[2 * i] = sf::Vertex(sf::Vector2f(TOTAL_X_PAD, TOTAL_Y_PAD + CELL_HEIGHT * i), sf::Color::Black);
         horizontalLines[2 * i + 1] = sf::Vertex(sf::Vector2f(TOTAL_X_PAD + GRID_WIDTH, TOTAL_Y_PAD + CELL_HEIGHT * i), sf::Color::Black);
     }
-    window.draw(horizontalLines, VERTEX_COUNT, sf::Lines);
+    window.draw(horizontalLines.data(), VERTEX_COUNT, sf::Lines);
 
     // Draw stone ghost
     sf::Vector2i mousePosition = sf::Mouse::getPosition(window);
@@ -59,14 +58,13 @@ void GoBoardView::draw()
             goGameState,
             width,
             height),
-        window,
         goGameState,
         width,
         height);
 
     const int opacity = 0x88;
     sf::CircleShape ghostStone(CELL_WIDTH / 2);
-    ghostStone.setPosition(ghostStoneCoords.getX(), ghostStoneCoords.getY());
+    ghostStone.setPosition(ghostStoneCoords.x, ghostStoneCoords.y);
     if (goGameState.activePlayer) {
         sf::Color white = sf::Color::White;
         white.a = opacity;

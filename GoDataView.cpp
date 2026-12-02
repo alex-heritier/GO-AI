@@ -6,11 +6,9 @@
 
 const std::string GoDataView::FONT_FILE = "./arial.ttf";
 
-GoDataView::GoDataView(sf::RenderWindow &window, const GoGameState &gs, int width, int height):
+GoDataView::GoDataView(sf::RenderWindow &window, const GoGameState &gs):
     window(window),
-    goGameState(gs),
-    width(width),
-    height(height) {}
+    goGameState(gs)  {}
 
 void GoDataView::draw()
 {

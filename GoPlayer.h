@@ -1,5 +1,5 @@
-#ifndef __GO_PLAYER_H__
-#define __GO_PLAYER_H__
+#ifndef GO_PLAYER_H
+#define GO_PLAYER_H
 
 #include <iostream>
 #include <string>
@@ -7,13 +7,13 @@
 #include "Coordinate.h"
 #include "GoGameState.h"
 
-class GoPlayer {
-protected:
-   PlayerColor color;
-public:
-   GoPlayer(PlayerColor _color);
-   virtual ~GoPlayer();
-   virtual Coordinate NextAction(GoGameState state);
+enum class PlayerBehavior { Human, AI };
+
+struct GoPlayer {
+  PlayerColor color;
+  PlayerBehavior behavior;
 };
+
+Coordinate NextAction();
 
 #endif

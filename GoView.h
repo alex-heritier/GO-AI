@@ -24,10 +24,8 @@ public:
     bool isOpen() const;
     sf::RenderWindow &getWindow();
 
-    static Coordinate mapPixelToGrid(const Coordinate &coord,
-        const sf::RenderWindow &win, const GoGameState &gs, int w, int h);
-    static Coordinate mapGridToPixel(const Coordinate &coord,
-        const sf::RenderWindow &win, const GoGameState &gs, int w, int h);
+    static Coordinate mapPixelToGrid(const Coordinate &coord, const sf::RenderWindow &win, const GoGameState &gs, int w, int h);
+    static Coordinate mapGridToPixel(const Coordinate &coord, const GoGameState &gs, int w, int h);
 private:
     // Data
     sf::RenderWindow window;

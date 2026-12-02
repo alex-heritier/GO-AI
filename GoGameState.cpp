@@ -1,5 +1,4 @@
 #include <iostream>
-#include <string>
 
 #include "GoGameState.h"
 
@@ -13,7 +12,7 @@ CellState playerColorToCellState(PlayerColor color) {
 
 //class functions
 GoGameState::GoGameState(int size):
-   size(size), turn(0), white_dead(0), black_dead(0)
+   size(size), white_dead(0), black_dead(0), turn(0)
 {
     for (int i = 0; i < size; i++) {
         grid.push_back(std::vector<CellState>());
@@ -29,8 +28,8 @@ GoGameState::GoGameState(int size):
  */
 CellState GoGameState::setCell(const Coordinate &coord, const CellState cs)
 {
-    int x = coord.getX();
-    int y = coord.getY();
+    int x = coord.x;
+    int y = coord.y;
 
     if (x < 0 || x >= size || y < 0 || y >= size) {
         std::cerr << "ERROR: GoGameState::setCell - coordinates out of bounds: " << coord << std::endl;
@@ -47,8 +46,8 @@ CellState GoGameState::setCell(const Coordinate &coord, const CellState cs)
  */
 CellState GoGameState::getCell(const Coordinate &coord) const
 {
-    int x = coord.getX();
-    int y = coord.getY();
+    int x = coord.x;
+    int y = coord.y;
 
     if (x < 0 || x >= size || y < 0 || y >= size) {
         std::cerr << "ERROR: GoGameState::setCell - coordinates out of bounds: " << coord << std::endl;

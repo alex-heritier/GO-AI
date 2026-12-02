@@ -14,7 +14,7 @@ GoView::GoView(const GoGameState &gs, const std::string &t, int w, int h, int fp
     height(h),
     fps(fps),
     boardView(window, gs, BOARD_VIEW_WIDTH_RATIO * width, height),
-    dataView(window, gs, DATA_VIEW_WIDTH_RATIO * width, height) {}
+    dataView(window, gs) {}
 
 
 sf::RenderWindow &GoView::getWindow()
@@ -79,19 +79,19 @@ Coordinate GoView::mapPixelToGrid(const Coordinate &coord,
     const int N = state.size - 1;
     const int CELL_WIDTH = (width - 2 * GoBoardView::BASE_PADDING) / N;
     const int CELL_HEIGHT = (height - 2 * GoBoardView::BASE_PADDING) / N;
-    const int GRID_WIDTH = CELL_WIDTH * N;
-    const int GRID_HEIGHT = CELL_HEIGHT * N;
+    // const int GRID_WIDTH = CELL_WIDTH * N;
+    // const int GRID_HEIGHT = CELL_HEIGHT * N;
     const int X_PADDING = GoBoardView::getXPadding(N, width);
     const int Y_PADDING = GoBoardView::getYPadding(N, height);
     const int TOTAL_X_PAD = GoBoardView::BASE_PADDING + X_PADDING;
     const int TOTAL_Y_PAD = GoBoardView::BASE_PADDING + Y_PADDING;
 
-    sf::Vector2f adjustedPixel(window.mapPixelToCoords(sf::Vector2i(coord.getX(), coord.getY())));
+    sf::Vector2f adjustedPixel(window.mapPixelToCoords(sf::Vector2i(coord.x, coord.y)));
     // std::cout << "Adjusted pixel: (" << adjustedPixel.x << ", " << adjustedPixel.y << ")" << std::endl;
     Coordinate cpix(adjustedPixel.x, adjustedPixel.y);
 
-    int x = (cpix.getX() - TOTAL_X_PAD + (CELL_WIDTH / 2)) / CELL_WIDTH ;
-    int y = ((height - cpix.getY() - TOTAL_Y_PAD + (CELL_HEIGHT / 2)) / CELL_HEIGHT);
+    int x = (cpix.x - TOTAL_X_PAD + (CELL_WIDTH / 2)) / CELL_WIDTH ;
+    int y = ((height - cpix.y - TOTAL_Y_PAD + (CELL_HEIGHT / 2)) / CELL_HEIGHT);
 
     if (x < 0)
         x = 0;
@@ -107,8 +107,7 @@ Coordinate GoView::mapPixelToGrid(const Coordinate &coord,
     return Coordinate(x, y);
 }
 
-Coordinate GoView::mapGridToPixel(const Coordinate &coord,
-    const sf::RenderWindow &window, const GoGameState &state, int width, int height)
+Coordinate GoView::mapGridToPixel(const Coordinate &coord, const GoGameState &state, int width, int height)
 {
     // std::cout << "mapGridToPixel" << std::endl;
     const int N = state.size - 1;
@@ -121,8 +120,8 @@ Coordinate GoView::mapGridToPixel(const Coordinate &coord,
 
     // std::cout << "Moused-over pixel: " << cpix << std::endl;
 
-    int x = coord.getX() * CELL_WIDTH + TOTAL_X_PAD - CELL_WIDTH / 2;
-    int y = TOTAL_Y_PAD + (N - coord.getY()) * CELL_HEIGHT - CELL_HEIGHT / 2;
+    int x = coord.x * CELL_WIDTH + TOTAL_X_PAD - CELL_WIDTH / 2;
+    int y = TOTAL_Y_PAD + (N - coord.y) * CELL_HEIGHT - CELL_HEIGHT / 2;
 
     // std::cout << "X: " << x << ", Y: " << y << std::endl;
 

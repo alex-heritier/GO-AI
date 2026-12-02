@@ -1,4 +1,4 @@
-MODULES = GoGame GoGameEngine GoPlayerHuman GoPlayer GoGameState Coordinate Utility GoView GoBoardView GoDataView
+MODULES = GoGame GoGameEngine GoPlayer GoGameState Coordinate Utility GoView GoBoardView GoDataView
 HDRSRC  = ${MODULES:=.h}
 CPPSRC  = ${MODULES:=.cpp} main.cpp
 OBJECTS = ${CPPSRC:.cpp=.o}
@@ -8,7 +8,7 @@ SFML_PREFIX := $(shell brew --prefix sfml@2)
 
 SFMLO 	= -L$(SFML_PREFIX)/lib -lsfml-graphics -lsfml-window -lsfml-system
 SFMLC 	= -I$(SFML_PREFIX)/include
-CPP 	= c++ -g -O0 -Wall -Wextra -std=c++23
+CPP 	= c++ -g -O0 -Wall -Wextra -Werror -std=c++23
 
 all: ${EXECBIN}
 
