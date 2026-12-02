@@ -6,6 +6,7 @@
 
 #include "Coordinate.h"
 #include "GoGameState.h"
+#include "GoPlayer.h"
 
 class GoPlayerHuman: public GoPlayer {
 public:

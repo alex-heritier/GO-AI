@@ -1,6 +1,6 @@
 MODULES = GoGame GoGameEngine GoPlayerHuman GoPlayer GoGameState Coordinate Utility GoView GoBoardView GoDataView
 HDRSRC  = ${MODULES:=.h}
-CPPSRC  = ${MODULES:=.cpp} TestGoGame.cpp
+CPPSRC  = ${MODULES:=.cpp} main.cpp
 OBJECTS = ${CPPSRC:.cpp=.o}
 EXECBIN = go-ai
 

@@ -15,7 +15,7 @@ class GoGame {
 public:
     GoGame();
     ~GoGame();
-    int play();
+    int start();
     void end();
 private:
     GoPlayer *const white;

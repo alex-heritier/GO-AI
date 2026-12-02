@@ -1,5 +1,4 @@
 
-#include <iostream>
 #include <thread>
 #include <chrono>
 #include <vector>
@@ -10,7 +9,6 @@
 #include "GoGame.h"
 #include "GoGameState.h"
 #include "GoGameEngine.h"
-#include "GoPlayer.h"
 #include "GoPlayerHuman.h"
 #include "GoView.h"
 
@@ -55,7 +53,7 @@ int calculateFrameSleepTime(sf::Time time, int fps)
     return sleepTime;
 }
 
-int GoGame::play()
+int GoGame::start()
 {
     // Start the event loop
     sf::Clock timer;
